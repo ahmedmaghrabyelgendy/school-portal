@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المدرسة — المعلم / الأدمن</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><h1>إدارة المدرسة</h1><span id="schoolName" class="muted"></span></header>
+
+<main>
+  <section id="loginCard" class="card">
+    <h2>تسجيل الدخول — معلم / أدمن</h2>
+    <label>اسم المستخدم <input id="username" autocomplete="username" value="admin"></label>
+    <label>كلمة المرور <input id="password" type="password" autocomplete="current-password" value="1234"></label>
+    <button id="loginBtn" class="primary">دخول</button>
+    <p id="loginErr" class="err"></p>
+    <p class="muted">تجريبي: admin / 1234 — teacher / 2222 — admin2 / 1234 (سنتر التفوق)</p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card">
+      <div class="row-between"><h2>أهلاً <span id="userName"></span> (<span id="userRole"></span>)</h2><button id="logoutBtn">خروج</button></div>
+      <div id="dashStats" class="stats"></div>
+    </div>
+
+    <div class="card"><h2>الفصول والطلاب</h2><div id="classesList"><p class="muted">—</p></div></div>
+
+    <div class="card"><h2>إنشاء واجب</h2>
+      <label>الفصل <select id="hwClass"></select></label>
+      <label>العنوان <input id="hwTitle"></label>
+      <label>الوصف <input id="hwDesc"></label>
+      <label>تاريخ الاستحقاق <input id="hwDue" type="date"></label>
+      <button id="hwCreateBtn" class="primary">إنشاء الواجب</button>
+      <p id="hwErr" class="err"></p>
+      <div id="homeworkList"><p class="muted">—</p></div>
+    </div>
+
+    <div class="card"><h2>تسجيل الحضور</h2>
+      <label>الفصل <select id="attClass"></select></label>
+      <label>التاريخ <input id="attDate" type="date"></label>
+      <button id="attLoadBtn">عرض الطلاب</button>
+      <div id="attForm"></div>
+      <button id="attSaveBtn" class="primary hidden">حفظ الحضور</button>
+      <p id="attMsg" class="muted"></p>
+    </div>
+
+    <div class="card"><h2>إدخال درجة</h2>
+      <label>الطالب <select id="gradeStudent"></select></label>
+      <label>المادة <input id="gradeSubject" value="رياضيات"></label>
+      <label>الاختبار <input id="gradeExam" value="اختبار شهري"></label>
+      <label>الترم <input id="gradeTerm" value="الترم الأول"></label>
+      <label>الدرجة <input id="gradeScore" type="number" step="0.5" min="0"></label>
+      <label>الدرجة العظمى <input id="gradeMax" type="number" step="0.5" value="20"></label>
+      <button id="gradeSaveBtn" class="primary">حفظ الدرجة</button>
+      <p id="gradeErr" class="err"></p>
+    </div>
+
+    <div class="card"><h2>إرسال رسالة جماعية</h2>
+      <label>الجمهور
+        <select id="msgAudience">
+          <option value="school">المدرسة كلها</option>
+          <option value="class">فصل معين</option>
+          <option value="student">طالب معين</option>
+        </select>
+      </label>
+      <label>الفصل (للرسائل الصفية) <select id="msgClass"></select></label>
+      <label>الطالب (للرسائل الخاصة) <select id="msgStudent"></select></label>
+      <label>العنوان <input id="msgTitle"></label>
+      <label>نص الرسالة <input id="msgBody"></label>
+      <button id="msgSendBtn" class="primary">إرسال</button>
+      <p id="msgErr" class="err"></p>
+      <div id="messagesList"><p class="muted">—</p></div>
+    </div>
+
+    <div class="card"><h2>إنشاء فعالية / امتحان</h2>
+      <label>العنوان <input id="evTitle"></label>
+      <label>الوصف <input id="evDesc"></label>
+      <label>التاريخ <input id="evDate" type="date"></label>
+      <label>النوع <select id="evType"><option value="event">فعالية</option><option value="exam">امتحان</option></select></label>
+      <label>الفصل (اختياري — اتركه فارغا لفعالية عامة) <select id="evClass"><option value="">— عام —</option></select></label>
+      <button id="evCreateBtn" class="primary">إنشاء</button>
+      <p id="evErr" class="err"></p>
+      <div id="eventsList"><p class="muted">—</p></div>
+    </div>
+
+    <div class="card"><h2>المصروفات</h2><div id="feesList"><p class="muted">—</p></div></div>
+
+    <div class="card"><h2>التقارير PDF</h2>
+      <label>كشف حضور — الفصل <select id="repClass"></select></label>
+      <label>من <input id="repFrom" type="date"></label>
+      <label>إلى <input id="repTo" type="date"></label>
+      <button id="repAttBtn">تحميل كشف الحضور PDF</button>
+      <label>تقرير درجات — الطالب <select id="repStudent"></select></label>
+      <button id="repGradesBtn">تحميل تقرير الدرجات PDF</button>
+      <button id="repFeesBtn">تحميل كشف المصروفات PDF</button>
+    </div>
+
+    <div class="card"><h2>التذكيرات</h2>
+      <p class="muted">إرسال كل التذكيرات المستحقة الآن (التذكير قبل الامتحان بيوم، تذكير الواجب، إشعار درجة جديدة). الرسائل النصية والواتساب مسجلة فقط في النسخة التجريبية — لا تُرسل رسالة حقيقية.</p>
+      <button id="runDueBtn" class="primary">إرسال التذكيرات المستحقة</button>
+      <p id="runDueMsg" class="muted"></p>
+    </div>
+  </section>
+</main>
+<script src="/manage.js"></script>
+</body>
+</html>
