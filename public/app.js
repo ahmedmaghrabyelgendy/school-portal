@@ -147,7 +147,7 @@ async function loadNotifs() {
   const labels = { event_reminder: 'تذكير بفعالية', exam_reminder: 'تذكير بامتحان', grade_published: 'درجة جديدة', fee_due: 'مصروفات مستحقة', homework_due: 'واجب مستحق' };
   $('notifList').innerHTML = notifications.length ? notifications.map((n) => `
     <div class="row"><div><b>${labels[n.type] || n.type}</b> — ${esc(n.status === 'sent' ? 'تم الإرسال' : 'قيد الانتظار')}<br>
-    <span class="muted">مجدول: ${esc(n.scheduled_for)}${n.provider_note ? ` — ${esc(n.provider_note)}` : ''}</span></div></div>`).join('')
+    <span class="muted">مجدول: <span dir="ltr">${esc(n.scheduled_for.replace('T', ' '))}</span>${n.provider_note ? ` — ${esc(n.provider_note)}` : ''}</span></div></div>`).join('')
     : '<p class="muted">لا توجد إشعارات</p>';
 }
 

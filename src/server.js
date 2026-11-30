@@ -12,6 +12,11 @@ const { buildAttendancePdf, buildGradesPdf, buildFeesPdf } = require('./reportsP
 
 const app = express();
 app.use(express.json());
+// Serve the frontend files (styles.css, app.js, manage.js). Without this
+// the pages load unstyled and the login button does nothing: / and /manage
+// only send the HTML, the browser then asks for /styles.css etc. and gets
+// 404. This was the real reason the portal looked unstyled when opened.
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 const PORT = process.env.PORT || 3000;
 

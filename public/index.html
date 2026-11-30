@@ -4,10 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بوابة المدرسة — ولي الأمر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header class="topbar"><h1>بوابة المدرسة</h1><span id="schoolName" class="muted"></span></header>
+
+<nav class="tabs" aria-label="أقسام البوابة">
+  <div class="tabs-row">
+    <a class="tab" href="#sec-homework">الواجبات</a>
+    <a class="tab" href="#sec-grades">الدرجات</a>
+    <a class="tab" href="#sec-fees">المصروفات</a>
+    <a class="tab" href="#sec-messages">الرسائل</a>
+    <a class="tab" href="#sec-events">الفعاليات والامتحانات</a>
+    <a class="tab" href="#sec-notifs">الإشعارات</a>
+  </div>
+</nav>
 
 <main>
   <section id="loginCard" class="card">
@@ -15,8 +29,8 @@
     <p class="muted">سجّل دخولك لمتابعة أولادك: الواجبات والدرجات والمصروفات والرسائل.</p>
     <label>اسم المستخدم <input id="username" autocomplete="username" value="parent"></label>
     <label>كلمة المرور <input id="password" type="password" autocomplete="current-password" value="1111"></label>
-    <button id="loginBtn" class="primary">دخول</button>
-    <p id="loginErr" class="err"></p>
+    <button id="loginBtn" class="btn primary">دخول</button>
+    <p id="loginErr" class="error"></p>
     <p class="muted">حساب تجريبي: parent / 1111 (مدرسة النور) — parent4 / 1111 (سنتر التفوق)</p>
   </section>
 
@@ -24,7 +38,7 @@
     <div class="card">
       <div class="row-between">
         <h2>أهلاً <span id="userName"></span></h2>
-        <button id="logoutBtn">خروج</button>
+        <button id="logoutBtn" class="btn">خروج</button>
       </div>
       <label>اختر الطفل
         <select id="childSelect"></select>
@@ -32,21 +46,21 @@
       <div id="childSummary" class="muted"></div>
     </div>
 
-    <div class="card"><h2>الواجبات</h2><div id="homeworkList"><p class="muted">—</p></div></div>
+    <div class="card" id="sec-homework"><h2>الواجبات</h2><div id="homeworkList"><p class="muted">—</p></div></div>
 
-    <div class="card"><h2>الدرجات</h2><div id="gradesList"><p class="muted">—</p></div>
-      <button id="gradesPdfBtn">تحميل تقرير الدرجات PDF</button>
+    <div class="card" id="sec-grades"><h2>الدرجات</h2><div id="gradesList"><p class="muted">—</p></div>
+      <button id="gradesPdfBtn" class="btn">تحميل تقرير الدرجات PDF</button>
     </div>
 
-    <div class="card"><h2>المصروفات</h2><div id="feesList"><p class="muted">—</p></div>
-      <button id="feesPdfBtn">تحميل كشف المصروفات PDF</button>
+    <div class="card" id="sec-fees"><h2>المصروفات</h2><div id="feesList"><p class="muted">—</p></div>
+      <button id="feesPdfBtn" class="btn">تحميل كشف المصروفات PDF</button>
     </div>
 
-    <div class="card"><h2>الرسائل</h2><div id="messagesList"><p class="muted">—</p></div></div>
+    <div class="card" id="sec-messages"><h2>الرسائل</h2><div id="messagesList"><p class="muted">—</p></div></div>
 
-    <div class="card"><h2>الفعاليات والامتحانات القادمة</h2><div id="eventsList"><p class="muted">—</p></div></div>
+    <div class="card" id="sec-events"><h2>الفعاليات والامتحانات القادمة</h2><div id="eventsList"><p class="muted">—</p></div></div>
 
-    <div class="card"><h2>الإشعارات</h2><div id="notifList"><p class="muted">—</p></div></div>
+    <div class="card" id="sec-notifs"><h2>الإشعارات</h2><div id="notifList"><p class="muted">—</p></div></div>
   </section>
 </main>
 <script src="/app.js"></script>
